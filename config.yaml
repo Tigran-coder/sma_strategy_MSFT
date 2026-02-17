@@ -1,0 +1,40 @@
+# Configuration for SMA Trading Strategy Backtest
+
+# Data configuration
+data:
+  csv_file: "MSFT_1hour.csv"
+  time_column: "Time"
+
+# Strategy parameters
+strategy:
+  sma_short: 50          # Short-term SMA window
+  sma_long: 200          # Long-term SMA window
+
+# Portfolio configurations - list of different position sizing strategies
+portfolios:
+  - name: "Portfolio_50_percent"
+    size: 0.5
+    size_type: "percent"
+    
+  - name: "Portfolio_10_fixed"
+    size: 10
+    size_type: "amount"
+    
+  - name: "Portfolio_3000_value"
+    size: 3000
+    size_type: "value"
+    
+  - name: "Portfolio_85_percent"
+    size: 0.85
+    size_type: "percent"
+
+# Trade parameters
+trading:
+  fees: 0.001            # Trading fee (0.1%)
+  slippage: 0.0002       # Slippage (0.02%)
+  init_cash: 1000        # Initial capital
+  freq: "1h"             # Frequency (1 hour)
+
+# Output configuration
+output:
+  results_file: "portfolio_results.csv"
